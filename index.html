@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCDA Redesign MVP</title>
+  <style>
+    :root {
+      --primary: #007acc; /* Blue accent colour */
+      --secondary: #f3f8fd; /* Soft light blue background */
+      --text-color: #333;
+      --light-bg: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: var(--secondary);
+    }
+
+    /* Header styling */
+    header {
+      background-color: var(--light-bg);
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header a.logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero section */
+    .hero {
+      padding: 4rem 2rem;
+      text-align: center;
+      /* Use background image from the original site with a soft white overlay */
+      background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('https://ncda.org.jm/wp-content/uploads/2020/09/ncda-front-page1.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 2rem auto;
+    }
+
+    a.cta {
+      display: inline-block;
+      background-color: var(--primary);
+      color: #fff;
+      padding: 0.8rem 1.5rem;
+      border-radius: 4px;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 2rem;
+    }
+
+    section h2 {
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      font-size: 1.8rem;
+      text-align: center;
+    }
+
+    .services, .programmes, .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--light-bg);
+      border-radius: 6px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .card p {
+      margin-bottom: 1rem;
+    }
+
+    .card a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* Stats */
+    .stats .stat {
+      background-color: var(--light-bg);
+      text-align: center;
+      padding: 2rem;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .stats .stat h2 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin: 0;
+    }
+
+    .stats .stat p {
+      margin: 0.5rem 0 0 0;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--light-bg);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #666;
+      border-top: 1px solid #ddd;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Mobile navigation */
+    @media (max-width: 600px) {
+      nav ul {
+        flex-direction: column;
+        display: none;
+        background: var(--light-bg);
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        padding: 1rem;
+        border-top: 1px solid #ddd;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav .toggle {
+        cursor: pointer;
+        display: block;
+        font-size: 1.5rem;
+        color: var(--primary);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">NCDA</a>
+  <nav>
+    <span class="toggle">&#9776;</span>
+    <ul id="nav-menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#programmes">Programmes</a></li>
+      <li><a href="#stats">Statistics</a></li>
+      <li><a href="https://ncda.org.jm" target="_blank">Original Site</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>National Council on Drug Abuse</h1>
+  <p>The National Council on Drug Abuse was established in 1983 to prevent drug abuse and provide treatment for Jamaicans. We strive to eliminate substance misuse through education, prevention programmes and research.</p>
+  <a href="https://ncda.org.jm/about-us/" class="cta" target="_blank">Learn More</a>
+</section>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="services">
+    <div class="card">
+      <img src="https://ncda.org.jm/wp-content/uploads/2020/11/public-education-1024x1024.jpg" alt="Public education" style="width:100%; border-radius:4px; max-height:180px; object-fit:cover; margin-bottom:1rem;">
+      <h3>Public Education</h3>
+      <p>Our aim is to provide the latest, highest quality and most reliable information about substance use in Jamaica so that Jamaicans can make informed decisions about substance use. We conduct public awareness sessions through a national speaker’s bureau and use all forms of media to send messages of help and hope.</p>
+      <a href="https://ncda.org.jm/services/public-education/" target="_blank">Read More</a>
+    </div>
+    <div class="card">
+      <img src="https://ncda.org.jm/wp-content/uploads/2020/09/ncda-front-page4.jpg" alt="Prevention programmes" style="width:100%; border-radius:4px; max-height:180px; object-fit:cover; margin-bottom:1rem;">
+      <h3>Prevention Programmes</h3>
+      <p>We live by the motto – “prevention betta dan cure”. We design and deliver culturally relevant developmental programmes for students, families and communities. These programmes focus on building protective factors and skills to make good decisions and resist negative influences.</p>
+      <a href="https://ncda.org.jm/services/prevention-programmes/" target="_blank">Read More</a>
+    </div>
+    <div class="card">
+      <img src="https://ncda.org.jm/wp-content/uploads/2020/10/cigarette-close-up.jpg" alt="Drug testing" style="width:100%; border-radius:4px; max-height:180px; object-fit:cover; margin-bottom:1rem;">
+      <h3>Drug Testing</h3>
+      <p>Set your mind at ease – do a drug test. Our staff are trained to collect and test body fluids for the presence of various substances. Drug tests are done for individuals and organizations, and we also offer Employee Assistance programmes for companies seeking to help staff return to productivity.</p>
+      <a href="https://ncda.org.jm/services/" target="_blank">Read More</a>
+    </div>
+    <div class="card">
+      <img src="https://ncda.org.jm/wp-content/uploads/2020/09/alcohol.jpg" alt="Counselling and training" style="width:100%; border-radius:4px; max-height:180px; object-fit:cover; margin-bottom:1rem;">
+      <h3>Counselling &amp; Training</h3>
+      <p>Substance use is often a response to pain, trauma and stress. We provide counselling to individuals, groups and families to identify and manage the reasons behind drug use and restore you to peace, mental health and wellness. We also offer specialised training programmes in substance use prevention and treatment.</p>
+      <a href="https://ncda.org.jm/services/" target="_blank">Read More</a>
+    </div>
+  </div>
+</section>
+
+<section id="programmes">
+  <h2>Programmes</h2>
+  <div class="programmes">
+    <div class="card">
+      <img src="https://ncda.org.jm/wp-content/uploads/2020/09/read.png" alt="R.E.A.D programme" style="width:100%; border-radius:4px; max-height:180px; object-fit:cover; margin-bottom:1rem;">
+      <h3>R.E.A.D.</h3>
+      <p>Resistance Education Against Drugs (R.E.A.D.) is a series of selective prevention programmes that targets ages 5–17 with life skills including decision making, problem‑solving and coping skills. Emotional intelligence is built through practice in self‑awareness and emotions management.</p>
+      <a href="https://ncda.org.jm/programmes/" target="_blank">Read More</a>
+    </div>
+    <div class="card">
+      <img src="https://ncda.org.jm/wp-content/uploads/2020/09/strive-website.png" alt="STRIVE programme" style="width:100%; border-radius:4px; max-height:180px; object-fit:cover; margin-bottom:1rem;">
+      <h3>STRIVE</h3>
+      <p>STRIVE targets 11–15 year olds belonging to demographics that increase their risk for drug use. It explores the consequences of substance abuse and risky sexual behaviour while building skills in conflict management and resistance skills. It also trains peer leaders to support programme sustainability.</p>
+      <a href="https://ncda.org.jm/programmes/" target="_blank">Read More</a>
+    </div>
+    <div class="card">
+      <img src="https://ncda.org.jm/wp-content/uploads/2020/11/talk-di-truth-300.jpg" alt="Talk Di Truth programme" style="width:100%; border-radius:4px; max-height:180px; object-fit:cover; margin-bottom:1rem;">
+      <h3>Talk Di Truth</h3>
+      <p>#TalkDiTruth #FutureComeFirst is a universal high school initiative developed in response to the de‑criminalisation of ganja. It is designed as a peer‑led programme for students to discuss the pros and cons of ganja, present facts and build decision‑making skills.</p>
+      <a href="https://ncda.org.jm/programmes/" target="_blank">Read More</a>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <h2>Important Statistics</h2>
+  <div class="stats">
+    <div class="stat">
+      <h2>40%</h2>
+      <p>of Jamaicans report current alcohol use</p>
+    </div>
+    <div class="stat">
+      <h2>11%</h2>
+      <p>reported current use of cigarettes</p>
+    </div>
+    <div class="stat">
+      <h2>16%</h2>
+      <p>currently use ganja</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 National Council on Drug Abuse. All rights reserved.</p>
+  <p>13 Molyness Road, Kingston 10 · (876) 926‑9002 · <a href="mailto:info@ncda.org.jm">info@ncda.org.jm</a></p>
+</footer>
+
+<script>
+  // Mobile navigation toggle
+  const toggle = document.querySelector('nav .toggle');
+  const navMenu = document.getElementById('nav-menu');
+  toggle.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>
